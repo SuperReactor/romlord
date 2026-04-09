@@ -1,0 +1,425 @@
+/**
+ * @name LOOP · Discord
+ * @author You
+ * @version 1.0
+ * @description Dark neon aesthetic inspired by LOOP stream UI. Lime (#e8ff47) + Red (#ff4747) accents.
+ * @source https://github.com/yourname/loop-discord-theme
+*/
+
+/* ==================== IMPORTS ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+/* ==================== VARIABLES ==================== */
+:root {
+  /* LOOP Color Palette */
+  --loop-bg: #0a0a0a;
+  --loop-surface: #141414;
+  --loop-surface-2: #1e1e1e;
+  --loop-border: #2a2a2a;
+  --loop-accent: #e8ff47;      /* Lime */
+  --loop-accent-2: #ff4747;    /* Red */
+  --loop-text: #f0f0f0;
+  --loop-muted: #666;
+  
+  /* Discord Overrides */
+  --background-primary: var(--loop-surface) !important;
+  --background-secondary: var(--loop-bg) !important;
+  --background-secondary-alt: var(--loop-surface-2) !important;
+  --background-tertiary: var(--loop-surface) !important;
+  --background-accent: var(--loop-accent) !important;
+  --background-floating: var(--loop-surface-2) !important;
+  
+  --text-normal: var(--loop-text) !important;
+  --text-muted: var(--loop-muted) !important;
+  --text-link: var(--loop-accent) !important;
+  
+  --interactive-normal: var(--loop-muted) !important;
+  --interactive-hover: var(--loop-text) !important;
+  --interactive-active: var(--loop-accent) !important;
+  
+  --channels-default: var(--loop-muted) !important;
+  --channel-icon: var(--loop-muted) !important;
+  --channel-text-area-placeholder: var(--loop-muted) !important;
+  
+  --header-primary: var(--loop-text) !important;
+  --header-secondary: var(--loop-muted) !important;
+  
+  --scrollbar-thin-thumb: var(--loop-border) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--loop-border) !important;
+  --scrollbar-auto-track: transparent !important;
+  
+  --input-background: var(--loop-surface) !important;
+  --input-placeholder-text: var(--loop-muted) !important;
+  
+  --button-secondary-background: var(--loop-surface) !important;
+  --button-secondary-background-hover: var(--loop-surface-2) !important;
+  
+  --modal-background: var(--loop-surface) !important;
+  --modal-footer-background: var(--loop-surface-2) !important;
+}
+
+/* ==================== BASE STYLES ==================== */
+.app-mount,
+body,
+#app-mount {
+  background: var(--loop-bg) !important;
+  font-family: 'Space Mono', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif !important;
+}
+
+/* Scanline overlay (optional - comment out if too much) */
+.app-mount::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+.title-31SJjs,
+.name-23GUGE,
+.headerText-1-WmDq,
+.modeSelected-3DmyhH .name-23GUGE,
+.wrapper-22rqw6 .name-23GUGE {
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* ==================== SIDEBAR / SERVER LIST ==================== */
+.sidebar-1tnWFu {
+  background: var(--loop-bg) !important;
+  border-right: 1px solid var(--loop-border) !important;
+}
+
+/* Server icons */
+.wrapper-1HIH0j,
+.pill-1HLSrc,
+.item-2LIpTv {
+  background: var(--loop-surface) !important;
+  border-radius: 2px !important;
+}
+
+.wrapper-1HIH0j:hover,
+.wrapper-1HIH0j.selected-1Drb7Z .item-2LIpTv {
+  background: var(--loop-accent) !important;
+}
+
+.wrapper-1HIH0j.selected-1Drb7Z .item-2LIpTv {
+  background: var(--loop-accent) !important;
+}
+
+/* Server name in expanded sidebar */
+.name-3YKhmS,
+.title-338goq {
+  color: var(--loop-text) !important;
+}
+
+/* ==================== CHANNEL LIST ==================== */
+.container-1NXEtd,
+.privateChannels-oVe7HL {
+  background: var(--loop-bg) !important;
+}
+
+/* Channel items */
+.wrapper-28eC3z {
+  border-radius: 2px !important;
+}
+
+.wrapper-28eC3z:hover,
+.wrapper-28eC3z.modeSelected-3DmyhH {
+  background: var(--loop-surface-2) !important;
+  border-left: 3px solid var(--loop-accent) !important;
+}
+
+.icon-2W8DHg,
+.name-23GUGE {
+  color: var(--loop-muted) !important;
+}
+
+.modeSelected-3DmyhH .name-23GUGE,
+.modeSelected-3DmyhH .icon-2W8DHg {
+  color: var(--loop-accent) !important;
+}
+
+/* ==================== CHAT AREA ==================== */
+.chat-2ZfjoI,
+.messagesWrapper-3lZDfY {
+  background: var(--loop-bg) !important;
+}
+
+/* Message styling */
+.message-2CShn3,
+.messageGroupWrapper-1jf_7C {
+  background: transparent !important;
+  border-left: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.message-2CShn3:hover,
+.message-2CShn3.selected-2LX7Jy {
+  background: var(--loop-surface) !important;
+  border-left-color: var(--loop-accent) !important;
+}
+
+/* Message content */
+.contents-2MsGLg,
+.markup-eYLPri {
+  color: var(--loop-text) !important;
+}
+
+/* Timestamps */
+.timestamp-p1Df1m,
+.timestampInline-3Z1nL5 {
+  color: var(--loop-muted) !important;
+}
+
+/* ==================== CHANNEL HEADER ==================== */
+.title-31SJjs {
+  border-bottom: 1px solid var(--loop-border) !important;
+  background: var(--loop-bg) !important;
+}
+
+/* ==================== MESSAGE INPUT ==================== */
+.form-3gdLxP,
+.channelTextArea-2F8iJ7 {
+  background: var(--loop-surface) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+  margin: 0 16px 16px !important;
+}
+
+.form-3gdLxP:hover,
+.channelTextArea-2F8iJ7:hover {
+  border-color: var(--loop-accent) !important;
+}
+
+.scrollableContainer-15eg7h {
+  background: transparent !important;
+}
+
+.placeholder-1_mJY1 {
+  color: var(--loop-muted) !important;
+}
+
+/* ==================== BUTTONS ==================== */
+.lookFilled-1H2Jvf.colorBrand-2VWBeA,
+.lookFilled-1H2Jvf.colorPrimary-2AuQVo {
+  background: var(--loop-accent) !important;
+  color: #0a0a0a !important;
+  border-radius: 2px !important;
+  font-family: 'Space Mono', monospace !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  transition: all 0.15s ease !important;
+}
+
+.lookFilled-1H2Jvf.colorBrand-2VWBeA:hover,
+.lookFilled-1H2Jvf.colorPrimary-2AuQVo:hover {
+  background: #fff !important;
+  transform: translateY(-1px);
+}
+
+.lookOutlined-3RTC7c.colorPrimary-2AuQVo {
+  background: transparent !important;
+  border-color: var(--loop-border) !important;
+  color: var(--loop-text) !important;
+  border-radius: 2px !important;
+}
+
+.lookOutlined-3RTC7c.colorPrimary-2AuQVo:hover {
+  border-color: var(--loop-accent) !important;
+  color: var(--loop-accent) !important;
+}
+
+/* ==================== INPUTS ==================== */
+.input-3O04eu,
+.input-2g-os5,
+.searchBar-3TnChZ .searchBarComponent-3N7dCG {
+  background: var(--loop-surface) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+  color: var(--loop-text) !important;
+  font-family: 'Space Mono', monospace !important;
+}
+
+.input-3O04eu:focus,
+.input-2g-os5:focus,
+.searchBar-3TnChZ .searchBarComponent-3N7dCG:focus {
+  border-color: var(--loop-accent) !important;
+  outline: none !important;
+}
+
+/* ==================== MEMBER LIST ==================== */
+.members-3WRCEx,
+.container-2o3qEW {
+  background: var(--loop-bg) !important;
+  border-left: 1px solid var(--loop-border) !important;
+}
+
+.member-3W1lQa:hover {
+  background: var(--loop-surface-2) !important;
+}
+
+.username-i5-wv- {
+  color: var(--loop-text) !important;
+}
+
+/* ==================== USER PANEL (Bottom Left) ==================== */
+.panels-3wFtMD {
+  background: var(--loop-bg) !important;
+  border-top: 1px solid var(--loop-border) !important;
+}
+
+/* ==================== CONTEXT MENUS & MODALS ==================== */
+.menu-2TXYjN,
+.layer-2aCOJ3,
+.root-1CAIjD {
+  background: var(--loop-surface) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+}
+
+.item-5ApiZt {
+  color: var(--loop-text) !important;
+}
+
+.item-5ApiZt:hover,
+.item-5ApiZt.focused-269FOz {
+  background: var(--loop-surface-2) !important;
+  color: var(--loop-accent) !important;
+}
+
+/* ==================== SCROLLBARS ==================== */
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--loop-border) !important;
+  border-radius: 2px !important;
+  border: none !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--loop-accent) !important;
+}
+
+/* ==================== ACCENT ELEMENTS ==================== */
+/* Links */
+.anchor-1MIwyf {
+  color: var(--loop-accent) !important;
+}
+
+/* Mentions */
+.mention {
+  background: rgba(232, 255, 71, 0.1) !important;
+  color: var(--loop-accent) !important;
+  border-radius: 2px !important;
+}
+
+/* Reaction pills */
+.reaction-3vwAF2 {
+  background: var(--loop-surface) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+}
+
+.reaction-3vwAF2.reactionMe-2IiLTU {
+  border-color: var(--loop-accent) !important;
+  background: rgba(232, 255, 71, 0.08) !important;
+}
+
+/* ==================== STATUS INDICATORS ==================== */
+/* Online */
+.mask-2Me5HY[style*="rgb(67, 181, 129)"],
+.pointer-5LZAt4[style*="rgb(67, 181, 129)"] {
+  filter: drop-shadow(0 0 4px var(--loop-accent)) !important;
+}
+
+/* ==================== OPTIONAL: HIDE CERTAIN ELEMENTS ==================== */
+/* Uncomment to minimize UI clutter */
+/*
+.toolbar-37BrJ5,
+.spine-29OFwR,
+.notice-2FJMB4 {
+  display: none !important;
+}
+*/
+
+/* ==================== PULSE ANIMATION FOR ACTIVE ELEMENTS ==================== */
+@keyframes loopPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Apply to selected channel/server indicator */
+.modeSelected-3DmyhH .item-2LIpTv::after,
+.modeSelected-3DmyhH .wrapper-28eC3z::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--loop-accent);
+  animation: loopPulse 1.5s ease-in-out infinite;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ==================== RED ACCENT FOR DESTRUCTIVE ACTIONS ==================== */
+.colorDanger-3n-KnP,
+.lookFilled-1H2Jvf.colorRed-rQXKgM {
+  background: var(--loop-accent-2) !important;
+  color: #0a0a0a !important;
+}
+
+.colorDanger-3n-KnP:hover,
+.lookFilled-1H2Jvf.colorRed-rQXKgM:hover {
+  background: #ff6b6b !important;
+}
+
+/* ==================== TOOLTIP STYLING ==================== */
+.tooltip-14MtrL {
+  background: var(--loop-surface-2) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+  color: var(--loop-text) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* ==================== CODE BLOCKS ==================== */
+.codeBlockSyntax-2i-8bZ,
+.hljs {
+  background: var(--loop-surface-2) !important;
+  border: 1px solid var(--loop-border) !important;
+  border-radius: 2px !important;
+  font-family: 'Space Mono', monospace !important;
+}
+
+/* ==================== EMBEDS ==================== */
+.embed-2kYzTf,
+.embedFull-1HGV2S {
+  background: var(--loop-surface) !important;
+  border-left: 4px solid var(--loop-accent) !important;
+  border-radius: 0 2px 2px 0 !important;
+}
+
+/* ==================== END ==================== */
